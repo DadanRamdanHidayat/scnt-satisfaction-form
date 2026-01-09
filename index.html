@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Survey Kepuasan SCNT</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            darkpink: "#C2185B",
+            darkpinkSoft: "#E91E63",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .input {
+      width: 100%;
+      background: #020617;
+      color: white;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .input::placeholder { color: #94a3b8; }
+    .input:hover { border-color: #ec4899; }
+    .input:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 2px rgba(236,72,153,0.25);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen p-6">
+
+<!-- ================= PROGRESS ================= -->
+<div class="max-w-5xl mx-auto mb-8">
+  <div class="flex justify-between text-sm text-gray-400">
+    <span>Identitas</span>
+    <span>Penilaian</span>
+    <span>Persepsi</span>
+    <span>Komentar</span>
+  </div>
+  <div class="w-full bg-gray-700 rounded-full h-2 mt-2">
+    <div id="progressBar" class="bg-darkpink h-2 rounded-full transition-all duration-300" style="width:0%"></div>
+  </div>
+  <p id="progressText" class="text-xs text-gray-400 mt-2">Progress: 0%</p>
+</div>
+
+<!-- ================= FORM ================= -->
+<div id="formPage" class="max-w-5xl mx-auto bg-gray-800 rounded-2xl shadow-xl p-8 space-y-12">
+  <h1 class="text-3xl font-bold text-darkpinkSoft">Form Kepuasan Pengguna SCNT</h1>
+  <p class="text-gray-400">🔒 Data bersifat <b>anonim</b> dan hanya digunakan untuk evaluasi internal.</p>
+
+  <form id="surveyForm" class="space-y-12">
+
+    <!-- ===== IDENTITAS ===== -->
+    <section class="bg-gray-900 p-6 rounded-xl space-y-4">
+      <h2 class="text-xl font-semibold text-darkpink">Identitas Responden</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <input required name="Nama" placeholder="Nama Lengkap" class="input"/>
+        <input required type="email" name="Email" placeholder="Email Aktif" class="input"/>
+        <input required name="NoTelp" placeholder="No Telpon" class="input"/>
+      </div>
+    </section>
+
+    <!-- ===== A. IDENTITAS & KONTEKS ===== -->
+    <section class="bg-gray-900 p-6 rounded-xl space-y-6">
+      <h2 class="text-xl font-semibold text-darkpink">A. Identitas & Konteks</h2>
+
+      <div>
+        <p>1. Platform yang Anda gunakan untuk mengakses SCNT</p>
+        <label class="mr-4"><input type="radio" name="Platform" value="Android" required> Android</label>
+        <label class="mr-4"><input type="radio" name="Platform" value="iOS"> iOS</label>
+        <label><input type="radio" name="Platform" value="Web"> Web</label>
+      </div>
+
+      <div>
+        <p>2. Sudah berapa lama Anda menggunakan aplikasi SCNT?</p>
+        <label class="mr-4"><input type="radio" name="Durasi" value="<1 minggu" required> < 1 minggu</label>
+        <label class="mr-4"><input type="radio" name="Durasi" value="1 minggu – 1 bulan"> 1 minggu – 1 bulan</label>
+        <label class="mr-4"><input type="radio" name="Durasi" value="1–3 bulan"> 1–3 bulan</label>
+        <label><input type="radio" name="Durasi" value=">3 bulan"> > 3 bulan</label>
+      </div>
+
+      <div>
+        <p>3. Seberapa sering Anda menggunakan aplikasi SCNT?</p>
+        <label class="mr-4"><input type="radio" name="Frekuensi" value="Jarang" required> Jarang</label>
+        <label class="mr-4"><input type="radio" name="Frekuensi" value="Kadang-kadang"> Kadang-kadang</label>
+        <label class="mr-4"><input type="radio" name="Frekuensi" value="Sering"> Sering</label>
+        <label><input type="radio" name="Frekuensi" value="Setiap hari"> Setiap hari</label>
+      </div>
+
+      <div>
+        <p>4. Tujuan utama Anda menggunakan aplikasi SCNT</p>
+        <label class="mr-4"><input type="radio" name="Tujuan" value="Melihat katalog produk" required> Melihat katalog produk</label>
+        <label class="mr-4"><input type="radio" name="Tujuan" value="Melakukan pembelian"> Melakukan pembelian</label>
+        <label class="mr-4"><input type="radio" name="Tujuan" value="Mengelola pesanan"> Mengelola pesanan</label>
+        <label><input type="radio" name="Tujuan" value="Lainnya"> Lainnya</label>
+      </div>
+
+      <div>
+        <p>5. Dari mana Anda pertama kali mengetahui aplikasi SCNT?</p>
+        <label class="mr-4"><input type="radio" name="Sumber" value="Media sosial" required> Media sosial</label>
+        <label class="mr-4"><input type="radio" name="Sumber" value="Rekomendasi teman"> Rekomendasi teman</label>
+        <label class="mr-4"><input type="radio" name="Sumber" value="Admin / tim SCNT"> Admin / tim SCNT</label>
+        <label><input type="radio" name="Sumber" value="Lainnya"> Lainnya</label>
+      </div>
+    </section>
+
+    <!-- ===== RANGE PENILAIAN ===== -->
+    <section class="bg-gray-900 p-6 rounded-xl space-y-6">
+      <h2 class="text-xl font-semibold text-darkpink">B. Penilaian Aplikasi (0–100)</h2>
+      <p class="text-sm text-gray-400">0–40: Kurang • 41–70: Cukup • 71–100: Baik</p>
+      <div id="rangeContainer" class="space-y-6"></div>
+      <div class="bg-black/40 rounded-xl p-6 text-center">
+        <p class="text-gray-400">Rata-rata Kepuasan</p>
+        <p id="avgScore" class="text-3xl font-bold text-yellow-400">0 / 100</p>
+      </div>
+    </section>
+
+    <!-- ===== PENILAIAN UTAMA 1–5 ===== -->
+    <section class="bg-gray-900 p-6 rounded-xl space-y-6">
+      <h2 class="text-xl font-semibold text-darkpink">B. Penilaian Utama Aplikasi (1–5)</h2>
+      <p class="text-sm text-gray-400">1 = Sangat Tidak Puas | 5 = Sangat Puas</p>
+
+      <div class="space-y-4">
+        <div>
+          <p>6. Tampilan desain (UI)</p>
+          <label class="mr-2"><input type="radio" name="UI" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="UI" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="UI" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="UI" value="4">4</label>
+          <label><input type="radio" name="UI" value="5">5</label>
+        </div>
+
+        <div>
+          <p>7. Kemudahan penggunaan aplikasi</p>
+          <label class="mr-2"><input type="radio" name="Kemudahan" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="Kemudahan" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="Kemudahan" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="Kemudahan" value="4">4</label>
+          <label><input type="radio" name="Kemudahan" value="5">5</label>
+        </div>
+
+        <div>
+          <p>8. Kecepatan dan respons aplikasi</p>
+          <label class="mr-2"><input type="radio" name="Kecepatan" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="Kecepatan" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="Kecepatan" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="Kecepatan" value="4">4</label>
+          <label><input type="radio" name="Kecepatan" value="5">5</label>
+        </div>
+
+        <div>
+          <p>9. Stabilitas aplikasi</p>
+          <label class="mr-2"><input type="radio" name="Stabilitas" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="Stabilitas" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="Stabilitas" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="Stabilitas" value="4">4</label>
+          <label><input type="radio" name="Stabilitas" value="5">5</label>
+        </div>
+
+        <div>
+          <p>10. Kemudahan navigasi antar fitur</p>
+          <label class="mr-2"><input type="radio" name="Navigasi" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="Navigasi" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="Navigasi" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="Navigasi" value="4">4</label>
+          <label><input type="radio" name="Navigasi" value="5">5</label>
+        </div>
+
+        <div>
+          <p>11. Kejelasan informasi produk</p>
+          <label class="mr-2"><input type="radio" name="InfoProduk" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="InfoProduk" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="InfoProduk" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="InfoProduk" value="4">4</label>
+          <label><input type="radio" name="InfoProduk" value="5">5</label>
+        </div>
+
+        <div>
+          <p>12. Kenyamanan proses checkout / transaksi</p>
+          <label class="mr-2"><input type="radio" name="Checkout" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="Checkout" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="Checkout" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="Checkout" value="4">4</label>
+          <label><input type="radio" name="Checkout" value="5">5</label>
+        </div>
+
+        <div>
+          <p>13. Kepuasan keseluruhan terhadap aplikasi SCNT</p>
+          <label class="mr-2"><input type="radio" name="Kepuasan" value="1" required>1</label>
+          <label class="mr-2"><input type="radio" name="Kepuasan" value="2">2</label>
+          <label class="mr-2"><input type="radio" name="Kepuasan" value="3">3</label>
+          <label class="mr-2"><input type="radio" name="Kepuasan" value="4">4</label>
+          <label><input type="radio" name="Kepuasan" value="5">5</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== C. PERSEPSI & PENGALAMAN ===== -->
+    <section class="bg-gray-900 p-6 rounded-xl space-y-6">
+      <h2 class="text-xl font-semibold text-darkpink">C. Persepsi & Pengalaman Pengguna</h2>
+
+      <div>
+        <p>14. Apakah aplikasi SCNT mudah dipahami sejak pertama digunakan?</p>
+        <label class="mr-4"><input type="radio" name="MudahDipahami" value="Ya" required> Ya</label>
+        <label><input type="radio" name="MudahDipahami" value="Tidak"> Tidak</label>
+      </div>
+
+      <div>
+        <p>15. Seberapa besar aplikasi SCNT membantu kebutuhan Anda?</p>
+        <label class="mr-4"><input type="radio" name="Bantuan" value="Sangat membantu" required> Sangat membantu</label>
+        <label class="mr-4"><input type="radio" name="Bantuan" value="Cukup membantu"> Cukup membantu</label>
+        <label class="mr-4"><input type="radio" name="Bantuan" value="Kurang membantu"> Kurang membantu</label>
+        <label><input type="radio" name="Bantuan" value="Tidak membantu"> Tidak membantu</label>
+      </div>
+
+      <div>
+        <p>16. Seberapa besar kemungkinan Anda merekomendasikan aplikasi SCNT kepada orang lain?</p>
+        <input type="range" min="0" max="10" value="5" class="w-full accent-pink-500" oninput="this.nextElementSibling.innerText=this.value">
+        <span class="text-pink-400">5</span>
+      </div>
+
+      <div>
+        <p>17. Jika dibandingkan dengan aplikasi sejenis, SCNT termasuk:</p>
+        <label class="mr-4"><input type="radio" name="Perbandingan" value="Lebih baik" required> Lebih baik</label>
+        <label class="mr-4"><input type="radio" name="Perbandingan" value="Setara"> Setara</label>
+        <label><input type="radio" name="Perbandingan" value="Lebih kurang"> Lebih kurang</label>
+      </div>
+    </section>
+
+    <!-- ===== D. KOMENTAR & SARAN ===== -->
+    <section class="bg-gray-900 p-6 rounded-xl space-y-4">
+      <h2 class="text-xl font-semibold text-darkpink">D. Komentar & Saran</h2>
+      <textarea required name="HalTerbaik" placeholder="Hal terbaik yang dirasakan dari aplikasi SCNT" class="input"></textarea>
+      <textarea required name="PerluDiperbaiki" placeholder="Bagian yang perlu diperbaiki" class="input"></textarea>
+      <textarea required name="Saran" placeholder="Saran untuk pengembangan aplikasi SCNT" class="input"></textarea>
+    </section>
+
+    <button class="w-full bg-darkpink hover:bg-darkpinkSoft py-4 rounded-xl font-semibold text-lg">
+      Submit
+    </button>
+
+  </form>
+</div>
+
+<!-- ================= RESULT PAGE ================= -->
+<div id="resultPage" class="hidden max-w-4xl mx-auto bg-gray-900 p-8 rounded-xl space-y-6">
+  <h1 class="text-3xl font-bold text-darkpink mb-2">Laporan Kepuasan Pengguna</h1>
+  <p class="text-gray-400 mb-6">SCNT Parfume Application</p>
+
+  <div>
+    <p class="text-darkpink">Rata-rata Kepuasan Aplikasi (Range Slider)</p>
+    <p id="resultAvg" class="text-4xl font-bold text-yellow-400"></p>
+  </div>
+
+  <section>
+    <h2 class="text-xl text-darkpink mb-4">Identitas & Konteks</h2>
+    <div id="identitasResult" class="space-y-2"></div>
+  </section>
+
+  <section>
+    <h2 class="text-xl text-darkpink mb-4">Penilaian Utama (1–5)</h2>
+    <div id="penilaianResult" class="space-y-2"></div>
+  </section>
+
+  <section>
+    <h2 class="text-xl text-darkpink mb-4">Persepsi & Pengalaman</h2>
+    <div id="persepsiResult" class="space-y-2"></div>
+  </section>
+
+  <section>
+    <h2 class="text-xl text-darkpink mb-4">Komentar & Saran</h2>
+    <div id="komentarResult" class="space-y-2"></div>
+  </section>
+
+  <button onclick="window.print()" 
+    class="bg-darkpink px-6 py-3 rounded text-white flex-1">
+    Print / Download PDF
+  </button>
+  
+  <button onclick="downloadCSV()" 
+    class="bg-yellow-500 hover:bg-yellow-400 px-6 py-3 rounded text-black flex-1">
+    Download CSV
+  </button>
+
+</div>
+
+
+
+<!-- ================= JS LOGIC ================= -->
+<script>
+const rangeQuestions = [
+  "Desain UI", "Kemudahan Penggunaan", "Kecepatan Aplikasi",
+  "Stabilitas Sistem", "Navigasi Menu", "Kejelasan Informasi Produk",
+  "Proses Checkout", "Kepuasan Keseluruhan"
+];
+
+const state = { scores: {} };
+const rangeContainer = document.getElementById("rangeContainer");
+const avgScoreEl = document.getElementById("avgScore");
+
+// Buat range slider
+rangeQuestions.forEach((q,i)=>{
+  state.scores[q]=50;
+  rangeContainer.innerHTML += `
+    <div class="bg-gray-800 p-4 rounded-xl">
+      <div class="flex justify-between mb-1">
+        <span>${q}</span>
+        <span id="val-${i}" class="text-pink-400">50</span>
+      </div>
+      <input type="range" min="0" max="100" value="50" class="w-full accent-pink-500"
+        oninput="updateScore('${q}', this.value, ${i})">
+    </div>
+  `;
+});
+
+function updateScore(q,v,i){
+  state.scores[q]=Number(v);
+  document.getElementById(`val-${i}`).innerText=v;
+  calcAvg();
+}
+
+function calcAvg(){
+  const vals=Object.values(state.scores);
+  const avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  avgScoreEl.innerText=`${avg} / 100`;
+}
+
+calcAvg();
+
+const form=document.getElementById("surveyForm");
+const inputs=form.querySelectorAll("input,textarea,select");
+const progressBar=document.getElementById("progressBar");
+const progressText=document.getElementById("progressText");
+
+// Update progress bar
+inputs.forEach(i=>i.addEventListener("input",updateProgress));
+function updateProgress(){
+  const filled=[...inputs].filter(i=>i.type==="radio"?i.checked:i.value.trim()!=="").length;
+  const percent=Math.round((filled/inputs.length)*100);
+  progressBar.style.width=percent+"%";
+  progressText.innerText=`Progress: ${percent}%`;
+}
+
+// SUBMIT FORM
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  document.getElementById("formPage").classList.add("hidden");
+  document.getElementById("resultPage").classList.remove("hidden");
+
+  document.getElementById("resultAvg").innerText=avgScoreEl.innerText;
+
+  // IDENTITAS & KONTEKS
+  const identitasBox=document.getElementById("identitasResult");
+  ["Nama","Email","NoTelp","Platform","Durasi","Frekuensi","Tujuan","Sumber"].forEach(n=>{
+    let val=form[n].type==="radio"?form.querySelector(`input[name="${n}"]:checked`).value:form[n].value;
+    identitasBox.innerHTML+=`<div class="bg-gray-800 p-3 rounded"><b>${n}:</b> ${val}</div>`;
+  });
+
+  // PENILAIAN UTAMA
+  const penilaianBox=document.getElementById("penilaianResult");
+  ["UI","Kemudahan","Kecepatan","Stabilitas","Navigasi","InfoProduk","Checkout","Kepuasan"].forEach(n=>{
+    let val=form.querySelector(`input[name="${n}"]:checked`).value;
+    penilaianBox.innerHTML+=`<div class="flex justify-between bg-gray-800 p-3 rounded"><span>${n}</span><b>${val}</b></div>`;
+  });
+
+  // PERSEPSI & PENGALAMAN
+  const persepsiBox=document.getElementById("persepsiResult");
+  ["MudahDipahami","Bantuan","Perbandingan"].forEach(n=>{
+    let val=form[n].type==="radio"?form.querySelector(`input[name="${n}"]:checked`).value:form[n].value;
+    persepsiBox.innerHTML+=`<div class="bg-gray-800 p-3 rounded"><b>${n}:</b> ${val}</div>`;
+  });
+  // Range 0-10
+  persepsiBox.innerHTML+=`<div class="bg-gray-800 p-3 rounded"><b>Rekomendasi (0–10):</b> ${form.querySelector('input[type="range"]').value}</div>`;
+
+  // KOMENTAR & SARAN
+  const komentarBox=document.getElementById("komentarResult");
+  ["HalTerbaik","PerluDiperbaiki","Saran"].forEach(n=>{
+    komentarBox.innerHTML+=`<div class="bg-gray-800 p-3 rounded"><p class="text-xs text-gray-400">${n}</p><p>${form[n].value}</p></div>`;
+  });
+});
+
+// ================= DOWNLOAD CSV =================
+function downloadCSV() {
+  const rows = [];
+  const elements = form.elements;
+
+  for (let i = 0; i < elements.length; i++) {
+    const el = elements[i];
+    if (!el.name) continue;
+
+    let value = "";
+    if (el.type === "radio") {
+      const checked = form.querySelector(`input[name="${el.name}"]:checked`);
+      value = checked ? checked.value : "";
+    } else if (el.type === "checkbox") {
+      value = el.checked ? "Ya" : "Tidak";
+    } else if (el.type === "range") {
+      value = el.value;
+    } else {
+      value = el.value;
+    }
+    rows.push([el.name, value]);
+  }
+
+  // Tambahkan range slider dari state.scores
+  for (let q in state.scores) {
+    rows.push([q, state.scores[q]]);
+  }
+
+  let csvContent = "data:text/csv;charset=utf-8,";
+  rows.forEach(r => {
+    csvContent += r.join(",") + "\r\n";
+  });
+
+  const encodedUri = encodeURI(csvContent);
+  const link = document.createElement("a");
+  link.setAttribute("href", encodedUri);
+  link.setAttribute("download", "SCNT_survey.csv");
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</script>
+
+
+<div class="text-center text-sm text-gray-400 mt-10">
+  🔒 Data aman • 💡 Masukan Anda membantu peningkatan SCNT
+</div>
+
+</body>
+</html>
